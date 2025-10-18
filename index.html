@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aida Femme - Moda e Beleza</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset e Estilos Globais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f3f3;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+            position: relative;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+        
+        nav ul li a:hover {
+            color: #ff6b81;
+        }
+        
+        .cart-icon {
+            position: relative;
+            font-size: 22px;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: #ff6b81;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        /* Carrinho de Compras */
+        .cart-dropdown {
+            position: absolute;
+            top: 50px;
+            right: 0;
+            background: white;
+            width: 350px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            display: none;
+            color: #333;
+            padding: 20px;
+        }
+        
+        .cart-dropdown.active {
+            display: block;
+        }
+        
+        .cart-items {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+        }
+        
+        .cart-item {
+            display: flex;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-item-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-right: 15px;
+        }
+        
+        .cart-item-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .cart-item-details {
+            flex: 1;
+        }
+        
+        .cart-item-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        
+        .cart-item-price {
+            color: #ff6b81;
+            font-weight: 700;
+            font-size: 14px;
+        }
+        
+        .cart-item-remove {
+            color: #ff4757;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+        
+        .cart-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .cart-btn {
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .cart-btn.view-cart {
+            background: #f1f1f1;
+            color: #333;
+            border: none;
+        }
+        
+        .cart-btn.checkout {
+            background: #ff6b81;
+            color: white;
+            border: none;
+        }
+        
+        .cart-btn:hover {
+            opacity: 0.9;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: url('https://images.unsplash.com/photo-1483985988355-763728e1935b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            color: white;
+            max-width: 600px;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #ff6b81;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: #ff4757;
+            transform: translateY(-3px);
+        }
+        
+        /* Categorias */
+        .categories {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 36px;
+            color: #333;
+        }
+        
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .category-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .category-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .category-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .category-card:hover .category-img img {
+            transform: scale(1.1);
+        }
+        
+        .category-info {
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .category-info h3 {
+            margin-bottom: 10px;
+            font-size: 22px;
+            color: #ff6b81;
+        }
+        
+        /* Destaques */
+        .featured {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .product-img {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        /* Efeito de zoom na imagem do produto */
+        .product-img:hover img {
+            transform: scale(1.2);
+        }
+        
+        .product-tag {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ff6b81;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-info h3 {
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        
+        .product-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+        }
+        
+        .price {
+            font-weight: 700;
+            font-size: 20px;
+            color: #ff6b81;
+        }
+        
+        .old-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 16px;
+        }
+        
+        /* Botão de compra via WhatsApp */
+        .whatsapp-buy-btn {
+            background: #25D366;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .whatsapp-buy-btn:hover {
+            background: #128C7E;
+            transform: translateY(-2px);
+        }
+        
+        /* Sobre */
+        .about {
+            padding: 80px 0;
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .about-img {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .about-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .about-text h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: #ff6b81;
+        }
+        
+        .about-text p {
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        
+        /* Newsletter */
+        .newsletter {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .newsletter h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+        
+        .newsletter p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 30px 0 0 30px;
+            font-size: 16px;
+        }
+        
+        .newsletter-form button {
+            background: #ff6b81;
+            color: white;
+            border: none;
+            padding: 0 30px;
+            border-radius: 0 30px 30px 0;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .newsletter-form button:hover {
+            background: #ff4757;
+        }
+        
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #ff6b81;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-column ul li a:hover {
+            color: #ff6b81;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background: #ff6b81;
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+        }
+        
+        /* Botão do WhatsApp */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+            z-index: 999;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .whatsapp-btn:hover {
+            background: #128C7E;
+            transform: scale(1.1);
+        }
+        
+        /* Mensagem de produto adicionado */
+        .added-to-cart-message {
+            position: fixed;
+            top: 100px;
+            right: 30px;
+            background: #25D366;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 0.3s ease;
+        }
+        
+        .added-to-cart-message.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+            }
+            
+            nav ul li {
+                margin: 0 10px;
+            }
+            
+            .hero {
+                height: 400px;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-img {
+                order: -1;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-form input {
+                border-radius: 30px;
+                margin-bottom: 10px;
+            }
+            
+            .newsletter-form button {
+                border-radius: 30px;
+                padding: 15px;
+            }
+            
+            .cart-dropdown {
+                width: 300px;
+                right: -50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-female"></i>
+                    Aida Femme
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="CATEGORIA.HTML">Categorias</a></li>
+                        <li><a href="destaques.html">Destaques</a></li>
+                        <li><a href="Sobre.html">Sobre</a></li>
+                        <li><a href="Contato.html">Contato</a></li>
+                        <li>
+                            <a href="#" class="cart-icon" id="cartToggle">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span class="cart-count" id="cartCount">0</span>
+                            </a>
+                            <div class="cart-dropdown" id="cartDropdown">
+                                <div class="cart-items" id="cartItems">
+                                    <!-- Itens do carrinho serão adicionados aqui via JavaScript -->
+                                    <p class="empty-cart-message">Seu carrinho está vazio</p>
+                                </div>
+                                <div class="cart-total">
+                                    <span>Total:</span>
+                                    <span id="cartTotal">R$ 0,00</span>
+                                </div>
+                                <div class="cart-actions">
+                                    <button class="cart-btn view-cart">Ver Carrinho</button>
+                                    <button class="cart-btn checkout">Finalizar Compra</button>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Eleve seu estilo com Aida Femme</h1>
+                <p>Descubra as últimas tendências em moda, beleza e acessórios para realçar sua beleza única.</p>
+                <a href="#categories" class="btn">Explorar Coleção</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categorias -->
+    <section class="categories" id="categories">
+        <div class="container">
+            <h2 class="section-title">Nossas Categorias</h2>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div class="category-img">
+                        <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Maquiagem">
+                    </div>
+                    <div class="category-info">
+                        <h3>Maquiagem</h3>
+                        <p>Produtos de alta qualidade para realçar sua beleza</p>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-img">
+                        <img src="IMAGEM/21ebfc293b129b5a710023b722f85254.jpg" alt="Roupas">
+                    </div>
+                    <div class="category-info">
+                        <h3>Roupas</h3>
+                        <p>Looks incríveis para todas as ocasiões</p>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-img">
+                        <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Jóias">
+                    </div>
+                    <div class="category-info">
+                        <h3>Jóias</h3>
+                        <p>Acessórios que complementam seu estilo</p>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-img">
+                        <img src="IMAGEM/sapato alto.jpg" alt="Sapatos">
+                    </div>
+                    <div class="category-info">
+                        <h3>Sapatos</h3>
+                        <p>Conforto e estilo para seus pés</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destaques -->
+    <section class="featured" id="featured">
+        <div class="container">
+            <h2 class="section-title">Produtos em Destaque</h2>
+            <div class="products-grid">
+                <div class="product-card" data-id="1" data-name="Vestido floral Elegante" data-price="189.90" data-image="https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80">
+                    <div class="product-img">
+                        <img src="IMAGEM/2e95f145-d6b0-406f-ac81-2c71ec1a46bf.webp" alt="Vestido Floral">
+                        <span class="product-tag">Novidade</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Vestido Floral Elegante</h3>
+                        <p>Vestido midi com estampa floral e detalhes em renda.</p>
+                        <div class="product-price">
+                            <div>
+                                <span class="price">R$ 189,90</span>
+                                <span class="old-price">R$ 249,90</span>
+                            </div>
+                            <button class="whatsapp-buy-btn" data-product="Vestido Floral Elegante" data-price="189.90">
+                                <i class="fab fa-whatsapp"></i> Comprar
+                            </button>
+                        </div>
+                        </div>
+                       </div>
+                <div class="product-card" data-id="2" data-name="Kit Completo de Maquiagem" data-price="159.90" data-image="https://images.unsplash.com/photo-1625772452859-1c03d5bf1137?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80">
+                    <div class="product-img">
+                        <img src="IMAGEM/Maquiagem.jpg" alt="Kit Maquiagem">
+                        <span class="product-tag">Oferta</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Kit Completo de Maquiagem</h3>
+                        <p>Paleta de sombras, batons, máscara de cílios e mais.</p>
+                        <div class="product-price">
+                            <div>
+                                <span class="price">R$ 159,90</span>
+                                <span class="old-price">R$ 199,90</span>
+                            </div>
+                            <button class="whatsapp-buy-btn" data-product="Kit Completo de Maquiagem" data-price="159.90">
+                                <i class="fab fa-whatsapp"></i> Comprar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card" data-id="3" data-name="Colar de Pérolas Dourado" data-price="129.90" data-image="https://images.unsplash.com/photo-1602173574767-37ac01994b2a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80">
+                    <div class="product-img">
+                        <img src="IMAGEM/colar_de_corrente_com_perola_dourado_1.webp" alt="Colar de Pérolas">
+                        <span class="product-tag">Mais Vendido</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Colar de Pérolas Dourado</h3>
+                        <p>Jóia elegante para complementar qualquer look.</p>
+                        <div class="product-price">
+                            <div>
+                                <span class="price">R$ 129,90</span>
+                                <span class="old-price">R$ 159,90</span>
+                            </div>
+                            <button class="whatsapp-buy-btn" data-product="Colar de Pérolas Dourado" data-price="129.90">
+                                <i class="fab fa-whatsapp"></i> Comprar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                 <div class="product-card" data-id="2" data-name="Kit Completo de Maquiagem" data-price="159.90" data-image="">
+                    <div class="product-img">
+                        <img src="IMAGEM/anéis.jpg" alt="Kit Maquiagem">
+                        <span class="product-tag">Oferta</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Anéis</h3>
+                        <p>Paleta de sombras, batons, máscara de cílios e mais.</p>
+                        <div class="product-price">
+                            <div>
+                                <span class="price">R$ 159,90</span>
+                                <span class="old-price">R$ 199,90</span>
+                            </div>
+                            <button class="whatsapp-buy-btn" data-product="Kit Completo de Maquiagem" data-price="159.90">
+                                <i class="fab fa-whatsapp"></i> Comprar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                 <div class="product-card" data-id="2" data-name="Kit Completo de Maquiagem" data-price="159.90" data-image="https://images.unsplash.com/photo-1625772452859-1c03d5bf1137?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80">
+                    <div class="product-img">
+                        <img src="IMAGEM/bolsa.jpg" alt="Kit Maquiagem">
+                        <span class="product-tag">Oferta</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Bolsas</h3>
+                        <p>Paleta de sombras, batons, máscara de cílios e mais.</p>
+                        <div class="product-price">
+                            <div>
+                                <span class="price">R$ 159,90</span>
+                                <span class="old-price">R$ 199,90</span>
+                            </div>
+                            <button class="whatsapp-buy-btn" data-product="Kit Completo de Maquiagem" data-price="159.90">
+                                <i class="fab fa-whatsapp"></i> Comprar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                 <div class="product-card" data-id="2" data-name="Kit Completo de Maquiagem" data-price="159.90" data-image="https://images.unsplash.com/photo-1625772452859-1c03d5bf1137?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80">
+                    <div class="product-img">
+                        <img src="IMAGEM/cintos.jpg" alt="Kit Maquiagem">
+                        <span class="product-tag">Oferta</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Cintos</h3>
+                        <p>Paleta de sombras, batons, máscara de cílios e mais.</p>
+                        <div class="product-price">
+                            <div>
+                                <span class="price">R$ 159,90</span>
+                                <span class="old-price">R$ 199,90</span>
+                            </div>
+                            <button class="whatsapp-buy-btn" data-product="Kit Completo de Maquiagem" data-price="159.90">
+                                <i class="fab fa-whatsapp"></i> Comprar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                 <div class="product-card" data-id="2" data-name="Kit Completo de Maquiagem" data-price="159.90" data-image="https://images.unsplash.com/photo-1625772452859-1c03d5bf1137?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80">
+                    <div class="product-img">
+                        <img src="IMAGEM/colar turquesa.webp" alt="Kit Maquiagem">
+                        <span class="product-tag">Oferta</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>colar turquesa</h3>
+                        <p>Paleta de sombras, batons, máscara de cílios e mais.</p>
+                        <div class="product-price">
+                            <div>
+                                <span class="price">R$ 159,90</span>
+                                <span class="old-price">R$ 199,90</span>
+                            </div>
+                            <button class="whatsapp-buy-btn" data-product="Kit Completo de Maquiagem" data-price="159.90">
+                                <i class="fab fa-whatsapp"></i> Comprar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                 <div class="product-card" data-id="2" data-name="Kit Completo de Maquiagem" data-price="159.90" data-image="https://images.unsplash.com/photo-1625772452859-1c03d5bf1137?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80">
+                    <div class="product-img">
+                        <img src="IMAGEM/pulseiras.webp" alt="Kit Maquiagem">
+                        <span class="product-tag">Oferta</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Pulseiras</h3>
+                        <p>Paleta de sombras, batons, máscara de cílios e mais.</p>
+                        <div class="product-price">
+                            <div>
+                                <span class="price">R$ 159,90</span>
+                                <span class="old-price">R$ 199,90</span>
+                            </div>
+                            <button class="whatsapp-buy-btn" data-product="Kit Completo de Maquiagem" data-price="159.90">
+                                <i class="fab fa-whatsapp"></i> Comprar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Sobre a Aida Femme</h2>
+                    <p>Fundada em 2025, a Aida Femme nasceu da paixão por moda e beleza, com o objetivo de oferecer produtos de qualidade que realcem a beleza única de cada mulher.</p>
+                    <p>Nossa missão é empoderar mulheres através da moda, oferecendo peças cuidadosamente selecionadas que combinam estilo, conforto e qualidade.</p>
+                    <p>Todos os nossos produtos são testados e aprovados por nossa equipe antes de chegarem até você, garantindo sua satisfação.</p>
+                    <a href="#contact" class="btn">Fale Conosco</a>
+                </div>
+                <div class="about-img">
+                    <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Sobre a Aida Femme">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <h2>Assine Nossa Newsletter</h2>
+            <p>Receba as últimas novidades, promoções exclusivas e dicas de estilo diretamente no seu e-mail.</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Seu melhor e-mail" required>
+                <button type="submit">Assinar</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Aida Femme</h3>
+                    <p>Sua loja completa de moda, beleza e acessórios femininos.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Links Úteis</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#categories">Categorias</a></li>
+                        <li><a href="#featured">Produtos</a></li>
+                        <li><a href="#about">Sobre Nós</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Ajuda</h3>
+                    <ul>
+                        <li><a href="#">Trocas e Devoluções</a></li>
+                        <li><a href="#">Formas de Pagamento</a></li>
+                        <li><a href="#">Frete e Entrega</a></li>
+                        <li><a href="#">Dúvidas Frequentes</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contato</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Rua Paulo Cícero, 169 B - GUAMÁ</li>
+                        <li><i class="fas fa-phone"></i> (91) 999424594</li>
+                        <li><i class="fas fa-envelope"></i> aidadejesus770@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Aida Femme. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botão do WhatsApp -->
+    <a href="https://wa.me/5591999424594?text=Olá,%20gostaria%20de%20informações%20sobre%20os%20produtos" class="whatsapp-btn" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Carrinho de Compras
+        let cart = [];
+        
+        // Elementos do DOM
+        const cartToggle = document.getElementById('cartToggle');
+        const cartDropdown = document.getElementById('cartDropdown');
+        const cartCount = document.getElementById('cartCount');
+        const cartItems = document.getElementById('cartItems');
+        const cartTotal = document.getElementById('cartTotal');
+        const whatsappBuyButtons = document.querySelectorAll('.whatsapp-buy-btn');
+        
+        // Alternar exibição do carrinho
+        cartToggle.addEventListener('click', (e) => {
+            e.preventDefault();
+            cartDropdown.classList.toggle('active');
+        });
+        
+        // Fechar carrinho ao clicar fora
+        document.addEventListener('click', (e) => {
+            if (!cartToggle.contains(e.target)) {
+                cartDropdown.classList.remove('active');
+            }
+        });
+        
+        // Função para comprar via WhatsApp
+        function buyViaWhatsApp(productName, productPrice) {
+            const phoneNumber = "5591999424594";
+            const message = `Olá! Gostaria de comprar o produto: ${productName} no valor de R$ ${productPrice}. Pode me ajudar?`;
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+            
+            window.open(whatsappURL, '_blank');
+        }
+        
+        // Adicionar evento aos botões de compra via WhatsApp
+        whatsappBuyButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const productName = button.dataset.product;
+                const productPrice = button.dataset.price;
+                
+                buyViaWhatsApp(productName, productPrice);
+            });
+        });
+        
+        // Atualizar carrinho
+        function updateCart() {
+            // Atualizar contador
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            
+            // Atualizar lista de itens
+            cartItems.innerHTML = '';
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="empty-cart-message">Seu carrinho está vazio</p>';
+                cartTotal.textContent = 'R$ 0,00';
+                return;
+            }
+            
+            let total = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                const cartItemElement = document.createElement('div');
+                cartItemElement.className = 'cart-item';
+                cartItemElement.innerHTML = `
+                    <div class="cart-item-img">
+                        <img src="${item.image}" alt="${item.name}">
+                    </div>
+                    <div class="cart-item-details">
+                        <h4 class="cart-item-title">${item.name}</h4>
+                        <p class="cart-item-price">R$ ${item.price.toFixed(2)} x ${item.quantity}</p>
+                        <button class="cart-item-remove" data-id="${item.id}">Remover</button>
+                    </div>
+                `;
+                
+                cartItems.appendChild(cartItemElement);
+            });
+            
+            // Atualizar total
+            cartTotal.textContent = `R$ ${total.toFixed(2)}`;
+            
+            // Adicionar eventos de remoção
+            document.querySelectorAll('.cart-item-remove').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const productId = e.target.dataset.id;
+                    removeFromCart(productId);
+                });
+            });
+        }
+        
+        // Remover item do carrinho
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCart();
+        }
+        
+        // Mostrar mensagem de produto adicionado
+        function showAddedToCartMessage(productName) {
+            const message = document.createElement('div');
+            message.className = 'added-to-cart-message';
+            message.innerHTML = `
+                <p>${productName} foi adicionado ao carrinho!</p>
+            `;
+            
+            document.body.appendChild(message);
+            
+            setTimeout(() => {
+                message.classList.add('show');
+            }, 10);
+            
+            setTimeout(() => {
+                message.classList.remove('show');
+                setTimeout(() => {
+                    document.body.removeChild(message);
+                }, 300);
+            }, 3000);
+        }
+        
+        // Finalizar compra
+        document.querySelector('.checkout')?.addEventListener('click', () => {
+            if (cart.length === 0) {
+                alert('Seu carrinho está vazio!');
+                return;
+            }
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const itemsList = cart.map(item => `${item.name} (${item.quantity}x)`).join('\n');
+            
+            alert(`Compra finalizada!\n\nItens:\n${itemsList}\n\nTotal: R$ ${total.toFixed(2)}`);
+            cart = [];
+            updateCart();
+            cartDropdown.classList.remove('active');
+        });
+        
+        // Ver carrinho
+        document.querySelector('.view-cart')?.addEventListener('click', () => {
+            cartDropdown.classList.add('active');
+        });
+        
+        // Efeito suave ao rolar para as seções
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                if (this.getAttribute('href') === '#') return;
+                
+                e.preventDefault();
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Validação do formulário de newsletter
+        document.querySelector('.newsletter-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input').value;
+            if(email.includes('@') && email.includes('.')) {
+                alert('Obrigado por assinar nossa newsletter!');
+                this.querySelector('input').value = '';
+            } else {
+                alert('Por favor, insira um e-mail válido.');
+            }
+        });
+    </script>
+</body>
+</html>
